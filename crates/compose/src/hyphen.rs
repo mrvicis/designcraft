@@ -27,6 +27,11 @@
 //! `croatian_long_jat_deviation_is_pinned` pins this behaviour — InDesign 2026 shows the same
 //! cvi-jet/bi-jel breaks — so a fix belongs upstream in hyph-utf8, not here.
 //!
+//! Russian uses Alexander I. Lebedev's `hyph-ru.tex` (2003/03/10) from hyph-utf8, LPPL 1.2 or
+//! later, embedded through `hypher`'s `russian` feature. An all-Cyrillic word in a paragraph left
+//! at the default English language hyphenates by these patterns rather than the English heuristic,
+//! so Russian text set without an explicit language tag still breaks by Russian syllables.
+//!
 //! English lookup order for each word:
 //! 1. the **dictionary** ([`Dictionary::en_us`]) — the public-domain Moby Hyphenator II word list
 //!    by Grady Ward (~160k words), stored compactly in `assets/hyphenation/en-us.dic`; simple
@@ -118,6 +123,26 @@ impl Lang {
         }
         hypher::Lang::from_iso([b[0], b[1]]).map(Lang::Patterns)
     }
+}
+
+impl Lang {
+    /// Russian hyphenation by the bundled patterns (`hyph-ru` through `hypher`), used for
+    /// Cyrillic text left at the default English language.
+    pub fn russian() -> Lang {
+        Lang::Patterns(hypher::Lang::Russian)
+    }
+}
+
+/// Whether `word`'s letters are all Cyrillic (and it has at least one).
+pub fn mostly_cyrillic(word: &str) -> bool {
+    let mut any = false;
+    for c in word.chars().filter(|c| c.is_alphabetic()) {
+        if !matches!(c, '\u{0400}'..='\u{04FF}' | '\u{0500}'..='\u{052F}') {
+            return false;
+        }
+        any = true;
+    }
+    any
 }
 
 /// Accept explicit reform names and unqualified German locales (our modern default), but never

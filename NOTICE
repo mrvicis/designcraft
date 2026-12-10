@@ -81,6 +81,11 @@ list (author, source, license) is in ASSETS.md.
   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
   LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
   SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+- Russian hyphenation patterns, embedded through the hypher crate (feature "russian"):
+  hyph-ru.tex 2003/03/10 from hyph-utf8, https://github.com/hyphenation/tex-hyphen.
+  Copyright (C) 1999-2003 Alexander I. Lebedev. LaTeX Project Public License 1.2 or later (LPPL),
+  https://latex-project.org/lppl/. The patterns are compiled into hypher's tries and distributed
+  unmodified behind the "russian" feature.
 - Greek hyphenation patterns, embedded through the hypher crate (feature "greek"):
   hyph-el-monoton.tex 5.0 from hyph-utf8, https://github.com/hyphenation/tex-hyphen (patterns for
   Modern Greek, monotonic spelling; hypher maps the language code "el" to these).

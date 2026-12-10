@@ -7120,6 +7120,13 @@ fn hyphenation_points(
             // Do not hyphenate the paragraph's last word unless allowed.
             let is_last_word = !pp.hyph_last_word && glyphs[j..].iter().all(|g| !g.is_letter());
             let lang = foreign.iter().find(|(r, _)| r.contains(&a)).map_or(Some(hyphen::Lang::English), |(_, l)| *l);
+            // Cyrillic text left at the default English language still hyphenates by the
+            // Russian patterns (as Hangul is handled above), so Russian frames get real
+            // breaks instead of the generic syllable heuristic.
+            let lang = match lang {
+                Some(hyphen::Lang::English) if hyphen::mostly_cyrillic(word) => Some(hyphen::Lang::russian()),
+                other => other,
+            };
             if !is_last_word && let Some(lang) = lang {
                 let user = (!exceptions.is_empty()).then(|| exceptions.get(&word.to_lowercase())).flatten();
                 let cached;
